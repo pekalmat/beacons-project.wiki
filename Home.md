@@ -50,3 +50,5 @@ Zu beachten ist, dass diese APIs aktuell die Daten importieren, die Signale jedo
 >>  * @returns:       HttpStatus = 200, JSON-Array of matched
 
 Nach diesem Schritt sind die Daten Bereit für die Auswertung.
+
+# Datenauswertung
