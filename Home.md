@@ -32,13 +32,13 @@ Testdaten von Beacon-Signalen werden am SBB Hauptbahnhof in zürich erhoben. Es 
 Für die Datenerhebung wurde der Server inkl. PostrgreSQL auf Heroku-Deployed. Die Daten der testäufe wurden anschliessen im csv-format exportiert und als Backup-Files im server-ressources ordner abgespeichert. Zusätlich wurden auch die Device-Daten als csv exportiert und im ressources ordner abgespeichert, da Signale jeweils mit einem Device verbunden sind.
 Diese Testdaten können zur auswertung importiert werden. Dafür stehen zwei separate APIs zur Verfügung
 * **Device-Data-Import-API**:
->>   @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/devices/import_backup
->>   @method:        POST
->>   @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
->>   @returns:       HttpStatus = 200, JSON-Array of imported devices
-* **Signal-Data-Import-API**:
->>   @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/signals/import_backup
->>   @method:        POST
->>   @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
->>   @returns:       HttpStatus = 200, JSON-Array of imported devices
+>>  * @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/devices/import_backup
+>>  * @method:        POST
+>>  * @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
+>>  * @returns:       HttpStatus = 200, JSON-Array of imported devices
+* **Signal-Data-Import-API**: (Devices müssen zuerst Importiert werden)
+>>  * @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/signals/import_backup
+>>  * @method:        POST
+>>  * @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
+>>  * @returns:       HttpStatus = 200, JSON-Array of imported devices
 
