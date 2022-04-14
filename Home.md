@@ -52,3 +52,8 @@ Zu beachten ist, dass diese APIs aktuell die Daten importieren, die Signale jedo
 Nach diesem Schritt sind die Daten Bereit für die Auswertung.
 
 # Datenauswertung
+* CSV-Files mit gefundenen Beacons generieren: Generiert beacons-output-csv files (ein file pro Stock) im out-Ordner
+>>  * @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/beacons/matched
+>>  * @method:        GET
+>>  * @query-param:   outFileName: String
+>>  * @returns:       HttpStatus = 200, JSON-Array of matched beacons
