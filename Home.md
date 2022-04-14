@@ -26,3 +26,19 @@ Dieses Repository (_BA-Fork_-branch) besteht aus folgenden Bestandteilen:
 > * Als entwicklungsumgebung wurde Android-Studio verwendet und lässt sich einfach importieren.
 > * Damit die App lokal getestet werden kann, muss sichergestellt werden dass sich das Smartphone und der Server im gleichen Netzwerk befinden. In cmd-console kann mit _ipconfig_ die IP-Adresse des Server abgerufen werden. Diese IP-Adresse muss dann im TrackingApp-Projekt in der Classe _Constants.java_ und in der Konstante _HOST_ angepasst werden. Ohne weitere Konfiguration sollte es möglich sein, die App auf einem Smartphone zu installieren und zu starten.
 > * Beim Starten der App wird automatisch ein Mock-Login ausgeführt, was POST-Requests zum Senden und Speichern von Bluetooth-Signalen ermöglichen soll.
+
+# Test-Daten Erhebung & Import
+Testdaten von Beacon-Signalen werden am SBB Hauptbahnhof in zürich erhoben. Es wurden bereits 2 Testläufe durchgeführt am 08.04.2022 & 13.04.2022.
+Für die Datenerhebung wurde der Server inkl. PostrgreSQL auf Heroku-Deployed. Die Daten der testäufe wurden anschliessen im csv-format exportiert und als Backup-Files im server-ressources ordner abgespeichert. Zusätlich wurden auch die Device-Daten als csv exportiert und im ressources ordner abgespeichert, da Signale jeweils mit einem Device verbunden sind.
+Diese Testdaten können zur auswertung importiert werden. Dafür stehen zwei separate APIs zur Verfügung
+* **Device-Data-Import-API**:
+>>   @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/devices/import_backup
+>>   @method:        POST
+>>   @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
+>>   @returns:       HttpStatus = 200, JSON-Array of imported devices
+* **Signal-Data-Import-API**:
+>>   @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/signals/import_backup
+>>   @method:        POST
+>>   @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
+>>   @returns:       HttpStatus = 200, JSON-Array of imported devices
+
