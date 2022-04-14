@@ -2,6 +2,7 @@
 Dieses Projekt wurde im Rahmen einer Semesterarbeit gestartet. Das ursprüngliche Ziel war es, die Möglichkeiten der automatischen Zeiterfassung der ärztlichen Behandlungen in einem Spital mit Hilfe von BLE-Beacons zu untersuchen (branch: _master_).
 
 Im rahmen einer Bachelorarbeit wird nun darauf aufbauend die Genauigkeit der Positionsberechnung anhand Trilateration von BLE-Beacon Signalen untersucht und zu Verbessern versucht. Für dieses Projekt wurde ein separater, auf _master _basierender branch erstellt (_BA-Fork_).
+**Dieses Projekt ist aktuell noch in Entwicklung und soll ende Mai 2022 fertiggestellt werden.** -> Weitere Dokumentation der API-Schnitstellen und Auswertung der Beacon-Signale folgt.
 
 Dieses Repository (_BA-Fork_-branch) besteht aus folgenden Bestandteilen:
 * **backend**-Ordner: Java Spring-Boot-Server mit REST-Schnitstellen. Dieser Server wird zur Verwaltung und Auswertung die Bluetooth Signale verwendet.
