@@ -32,19 +32,19 @@ Testdaten von Beacon-Signalen werden am SBB Hauptbahnhof in zürich erhoben. Es 
 Für die Datenerhebung wurde der Server inkl. PostrgreSQL auf Heroku-Deployed. Die Daten der testäufe wurden anschliessen im csv-format exportiert und als Backup-Files im server-ressources ordner abgespeichert. Zusätlich wurden auch die Device-Daten als csv exportiert und im ressources ordner abgespeichert, da Signale jeweils mit einem Device verbunden sind.
 Diese Testdaten können zur auswertung importiert werden. Dafür stehen zwei separate APIs zur Verfügung
 * **Device-Data-Import-API**:
->>  * @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/devices/import_backup
+>>  * @url:           http://_server-host-ip_:_8081_/beacons/api/internal/devices/import_backup
 >>  * @method:        POST
 >>  * @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
 >>  * @returns:       HttpStatus = 200, JSON-Array of imported devices
 * **Signal-Data-Import-API**: (Devices müssen zuerst Importiert werden)
->>  * @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/signals/import_backup
+>>  * @url:           http://_server-host-ip_:_8081_/beacons/api/internal/signals/import_backup
 >>  * @method:        POST
 >>  * @body-param:    resourceFilePath: String (point to file in resources eg.: backup/2_testlauf/xxx.csv
 >>  * @returns:       HttpStatus = 200, JSON-Array of imported signals
 
 Zu beachten ist, dass diese APIs aktuell die Daten importieren, die Signale jedoch nicht mit entsprechenden Beacons verbinden (DB-Relation, notig für spätere auswertung). Um die Importierten Signale mit den existierenden Beacons zu verbinden muss eine separater Request gemacht werden.
 * **Signal-Beacon-Matching-API**: (Verbindet alle Signale mit den existierenden Beacons, falls signal von einem der Beacons stammt)
->>  * @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/signals/match_beacons
+>>  * @url:           http://_server-host-ip_:_8081_/beacons/api/internal/signals/match_beacons
 >>  * @method:        POST
 >>  * @body-param:    none
 >>  * @returns:       HttpStatus = 200, JSON-Array of matched
@@ -53,7 +53,7 @@ Nach diesem Schritt sind die Daten Bereit für die Auswertung.
 
 # Datenauswertung
 * CSV-Files mit gefundenen Beacons generieren: Generiert beacons-output-csv files (ein file pro Stock) im out-Ordner
->>  * @url:           http://_<server-host-ip>_:_<server-port>_/beacons/api/internal/beacons/matched
+>>  * @url:           http://_server-host-ip_:_8081_/beacons/api/internal/beacons/matched
 >>  * @method:        GET
 >>  * @query-param:   outFileName: String
 >>  * @returns:       HttpStatus = 200, JSON-Array of matched beacons
