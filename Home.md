@@ -57,3 +57,11 @@ Nach diesem Schritt sind die Daten Bereit für die Auswertung.
 >>  * @method:        GET
 >>  * @query-param:   outFileName: String
 >>  * @returns:       HttpStatus = 200, JSON-Array of matched beacons
+
+* Route berechnen und CSV-File mit den Positionen der Route generiere. Analyse der Signal-Daten für gegebenen Zeitraum und berechnung der Positionen. Die Route wird mit mehreren methoden (ohne signal-smoothing, mit sliding-window, _mit kalmann filter[in entwicklung]_, und _slidingw-window-kalmann-filter-kombination[in entwicklung]_ und jeweils separate out-files generiert. 
+>>  * @url:           http://_server-host-ip_:_8081_/beacons/api/internal/routes/calculate
+>>  * @method:        POST
+>>  * @query-param:   routeStart: Date-String (format: "yyyy-MM-dd HH:mm:ss")
+>>  * @query-param:   routeEnd: Date-String (format: "yyyy-MM-dd HH:mm:ss")
+>>  * @query-param:   type: String (point/line -> bestimmt das out-file format: point = geopunkte der positionen werden generiert, line = geopounkte der positionen verbunden mit linien)
+>>  * @returns:       HttpStatus = 200, JSON-Array of calculated routes
