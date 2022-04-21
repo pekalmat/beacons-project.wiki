@@ -28,7 +28,7 @@ Dieses Repository (_BA-Fork_-branch) besteht aus folgenden Bestandteilen:
 > * Beim Starten der App wird automatisch ein Mock-Login ausgeführt, was POST-Requests zum Senden und Speichern von Bluetooth-Signalen ermöglichen soll.
 
 # Test-Daten Erhebung & Import
-Testdaten von Beacon-Signalen werden am SBB Hauptbahnhof in zürich erhoben. Es wurden bereits 2 Testläufe durchgeführt am 08.04.2022 & 13.04.2022.
+Testdaten von Beacon-Signalen werden am SBB Hauptbahnhof in zürich erhoben. Es wurden bereits 4 Testläufe durchgeführt am 08.04.2022, 13.04.2022, 16.04.2022 & 17.04.2022. Für Signaldaten-Analys sollte der datensatz von 4 tetlauf beforzugt werden, da einige App-Anpassungen nach den Testlaufen 1-3 gemacht wurden um die Datenerhebung zu verbessern.
 Für die Datenerhebung wurde der Server inkl. PostrgreSQL auf Heroku-Deployed. Die Daten der testäufe wurden anschliessen im csv-format exportiert und als Backup-Files im server-ressources ordner abgespeichert. Zusätlich wurden auch die Device-Daten als csv exportiert und im ressources ordner abgespeichert, da Signale jeweils mit einem Device verbunden sind.
 Diese Testdaten können zur auswertung importiert werden. Dafür stehen zwei separate APIs zur Verfügung
 * **Device-Data-Import-API**:
