@@ -65,3 +65,6 @@ Nach diesem Schritt sind die Daten Bereit für die Auswertung.
 >>  * @query-param:   routeEnd: Date-String (format: "yyyy-MM-dd HH:mm:ss")
 >>  * @query-param:   type: String (point/line -> bestimmt das out-file format: point = geopunkte der positionen werden generiert, line = geopounkte der positionen verbunden mit linien)
 >>  * @returns:       HttpStatus = 200, JSON-Array of calculated routes
+
+## Analyse / Validierung
+Die CSV-out-files der APIs sind so strukturiert, dass sie in https://www.opendatasoft.com/ hochgeladen und als Geo-Daten auf einer Karte dargestellt werden können. 
