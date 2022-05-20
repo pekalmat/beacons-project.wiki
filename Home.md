@@ -10,6 +10,7 @@ Dieses Repository (_BA-Fork_-branch) besteht aus folgenden Bestandteilen:
 * **x_documents**-Ordner: Beinhaltet während der Entwicklung und des Testings verwendete csv-Dateien.
 * **x_postgres_queries**-Ordner: Beinhaltet Sammlung einiger während der Entwicklung, des Testings und der Datenanalyse verwendeten DB-Queries
 * **Beacons-Project.postman_collection.json**: Ist eine Postman-collection und beinhaltet REST-Request Beispiele für implementierte backend-schnittstellen.
+* **[Doc.docx](https://github.com/pekalmat/beacons-project/blob/BA-Fork/Doc.docx) -> beinhaltet eine umfassendere Dokumentation der Implementierung
 
 # Setup-Steps
 1. Repository Clonen und branch _BA-Fork_ auschecken.
